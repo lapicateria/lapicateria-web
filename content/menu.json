@@ -647,9 +647,9 @@
         "fr": "Boissons · Vins rouges"
       },
       "descriptions": {
-        "es": "Copas para acompanar brasas y platos para compartir.",
-        "en": "Wines by the glass to pair with grill dishes and sharing plates.",
-        "fr": "Vins au verre pour accompagner braises et plats a partager."
+        "es": "Vinos tintos por copa y por botella.",
+        "en": "Red wines by the glass and by the bottle.",
+        "fr": "Vins rouges au verre et à la bouteille."
       },
       "items": [
         {
@@ -689,16 +689,50 @@
         {
           "id": "opta",
           "names": {
-            "es": "Opta",
-            "en": "Opta",
-            "fr": "Opta"
+            "es": "Opta Calzadilla",
+            "en": "Opta Calzadilla",
+            "fr": "Opta Calzadilla"
           },
           "descriptions": {
-            "es": "Vino tinto por copa.",
-            "en": "Red wine by the glass.",
-            "fr": "Vin rouge au verre."
+            "es": "Vino tinto. Solo por botella.",
+            "en": "Red wine. Bottle only.",
+            "fr": "Vin rouge. Uniquement à la bouteille."
+          },
+          "price": "22,00 EUR",
+          "allergens": [
+            "sulfites"
+          ]
+        },
+        {
+          "id": "xolayr",
+          "names": {
+            "es": "Xolayr",
+            "en": "Xolayr",
+            "fr": "Xolayr"
+          },
+          "descriptions": {
+            "es": "Vino tinto de Granada por copa.",
+            "en": "Red wine from Granada by the glass.",
+            "fr": "Vin rouge de Grenade au verre."
           },
           "price": "4,00 EUR",
+          "allergens": [
+            "sulfites"
+          ]
+        },
+        {
+          "id": "flor-de-sabina-tinto",
+          "names": {
+            "es": "Flor de Sabina",
+            "en": "Flor de Sabina",
+            "fr": "Flor de Sabina"
+          },
+          "descriptions": {
+            "es": "Vino tinto ecológico por copa.",
+            "en": "Organic red wine by the glass.",
+            "fr": "Vin rouge biologique au verre."
+          },
+          "price": "4,30 EUR",
           "allergens": [
             "sulfites"
           ]
