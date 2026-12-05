@@ -687,16 +687,16 @@
           ]
         },
         {
-          "id": "opta",
+          "id": "calzadilla-paysan",
           "names": {
-            "es": "Opta Calzadilla",
-            "en": "Opta Calzadilla",
-            "fr": "Opta Calzadilla"
+            "es": "Calzadilla Paysan",
+            "en": "Calzadilla Paysan",
+            "fr": "Calzadilla Paysan"
           },
           "descriptions": {
-            "es": "Vino tinto. Solo por botella.",
-            "en": "Red wine. Bottle only.",
-            "fr": "Vin rouge. Uniquement à la bouteille."
+            "es": "100 % garnacha tinta. Solo por botella.",
+            "en": "100% Grenache. Bottle only.",
+            "fr": "100 % grenache noir. Uniquement à la bouteille."
           },
           "price": "22,00 EUR",
           "allergens": [
