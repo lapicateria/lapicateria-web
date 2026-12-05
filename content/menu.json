@@ -862,7 +862,7 @@
             "en": "Soft drink.",
             "fr": "Boisson."
           },
-          "price": "2,50 EUR",
+          "price": "3,00 EUR",
           "allergens": []
         },
         {
@@ -877,7 +877,7 @@
             "en": "Soft drink.",
             "fr": "Boisson."
           },
-          "price": "2,50 EUR",
+          "price": "3,00 EUR",
           "allergens": []
         },
         {
@@ -892,7 +892,7 @@
             "en": "Soft drink.",
             "fr": "Boisson."
           },
-          "price": "2,50 EUR",
+          "price": "3,00 EUR",
           "allergens": []
         },
         {
@@ -937,7 +937,7 @@
             "en": "Soft drink.",
             "fr": "Boisson."
           },
-          "price": "2,75 EUR",
+          "price": "3,00 EUR",
           "allergens": []
         }
       ]
