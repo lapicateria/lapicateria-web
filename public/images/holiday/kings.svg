@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 210" fill="none" stroke="#50291e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .near,.far {transform-origin:50% 0;transform-box:fill-box;animation:pace .64s ease-in-out infinite alternate}
+      .far {animation-delay:-.64s}
+      .rider {animation:sway .64s ease-in-out infinite alternate}
+      .middle {animation-delay:-.48s}
+      .last {animation-delay:-.94s}
+      .light {animation:shine 1.1s ease-in-out infinite alternate;transform-origin:54px 58px}
+      .dust {animation:glint .9s ease-in-out infinite alternate}
+      .late {animation-delay:-.65s}
+    }
+    @keyframes pace {from {transform:rotate(-11deg)} to {transform:rotate(17deg)}}
+    @keyframes sway {to {transform:translate(-1px,-4px)}}
+    @keyframes shine {to {transform:scale(1.13) rotate(9deg)}}
+    @keyframes glint {to {opacity:.18;transform:translate(5px,-6px)}}
+  </style>
+  <defs>
+    <linearGradient id="gold" x2=".3" y2="1">
+      <stop stop-color="#fff5a8"/><stop offset=".48" stop-color="#ffc440"/><stop offset="1" stop-color="#cf6b0c"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#ffffe1"/><stop offset=".44" stop-color="#ffd048" stop-opacity=".85"/><stop offset="1" stop-color="#ff9417" stop-opacity="0"/>
+    </radialGradient>
+    <path id="star" d="M0-12Q1-2 9 0Q1 1 0 12Q-1 1-9 0Q-1-2 0-12Z" fill="#fff3a7" stroke="#e49110" stroke-width="1.5"/>
+    <g id="camel">
+      <path d="M138 102Q155 104 154 126T165 149" stroke-width="5"/>
+      <path fill="#713320" d="M157 144Q167 140 168 158Q156 155 157 144Z"/>
+      <g fill="#a75b30">
+        <path class="far" d="M61 126L77 128L60 155L46 181Q45 193 30 190Q27 183 37 181L47 154Z"/>
+        <path class="far" d="M122 126L133 126L119 150L121 157L105 184Q104 192 87 189Q87 183 97 181L109 159L105 142Z"/>
+      </g>
+      <!-- S-shaped neck, hump and cream muzzle -->
+      <path fill="currentColor" d="M23 79Q18 89 29 104C50 143 84 78 98 80Q120 68 135 97C158 106 144 140 119 141Q104 148 76 139Q49 145 33 130Q13 114 12 86Z"/>
+      <path fill="#ffda91" stroke="none" d="M19 97Q36 128 66 114L80 132Q28 143 19 97"/>
+      <path class="near" fill="currentColor" d="M56 126Q54 140 57 155L55 181Q44 185 50 191L64 191Q67 191 66 181L69 155L73 132"/>
+      <path class="near" fill="currentColor" d="M112 132L132 157L124 182Q113 184 114 191H131L144 157L134 128"/>
+      <path fill="currentColor" d="M29 79Q42 67 34 61L24 69C9 63 13 76 4 77Q-3 83 2 91Q16 100 30 88Z"/>
+      <path fill="#ffe2a6" stroke="none" d="M3 81Q20 78 18 93Q0 94 3 81Z"/>
+      <path d="M4 88Q9 91 14 87M18 76L22 77" stroke-width="2.1"/>
+      <circle cx="21" cy="79" r="2.6" fill="#452227" stroke="none"/>
+      <circle cx="7" cy="83" r="1.5" fill="#693320" stroke="none"/>
+      <path d="M10 75L16 94M15 88Q29 88 30 73M22 104L34 96" stroke="#a62319" stroke-width="4"/>
+      <path d="M16 91Q56 123 82 84" stroke="#6b3325" stroke-width="2"/>
+      <circle cx="33" cy="104" r="4.8" fill="url(#gold)"/>
+    </g>
+    <g id="saddle">
+      <path fill="currentColor" d="M65 100Q92 86 135 99L132 133Q103 149 66 133Z"/>
+      <path d="M67 125Q98 139 133 125M70 108Q102 119 131 107" stroke="#ffcd5b" stroke-width="4"/>
+      <path fill="url(#gold)" d="M98 108L108 120L98 132L88 120Z"/>
+      <path stroke="#f79425" stroke-width="5" d="M70 136V143M83 140V147M112 140V147M127 136V143"/>
+    </g>
+    <g id="robe">
+      <path fill="currentColor" d="M87 52C119 47 125 69 145 87L130 87L146 96Q130 109 88 107L83 119Q69 123 64 113Q65 91 81 86Z"/>
+      <path d="M110 72Q111 86 127 95M85 84Q103 89 96 103M67 109L83 114" stroke="#ffca4c" stroke-width="4"/>
+      <path fill="#442528" d="M65 114L84 119L79 127Q50 127 55 115Q60 119 65 114Z"/>
+      <path fill="currentColor" d="M95 73Q83 81 68 75L66 91Q89 97 103 83"/>
+      <path fill="url(#gold)" d="M65 74L74 76L72 94L63 92Z"/>
+    </g>
+    <g id="eyes">
+      <path d="M73 40Q75 37 78 39M89 39Q92 36 95 39"/>
+      <circle cx="76" cy="44" r="2.3" fill="#341921" stroke="none"/>
+      <circle cx="92" cy="44" r="2.3" fill="#341921" stroke="none"/>
+    </g>
+  </defs>
+
+  <!-- Guiding star -->
+  <g class="light" stroke="#ed941f">
+    <circle cx="54" cy="58" r="49" fill="url(#halo)" stroke="none"/>
+    <path d="M54 14L60 46L78 34L66 52L92 58L66 64L77 82L60 70L54 102L48 70L30 82L42 64L16 58L42 52L30 34L48 46Z" fill="url(#gold)" stroke-width="2"/>
+    <path d="M54 30L58 53L77 58L58 62L54 86L50 62L30 58L50 53Z" fill="#fffdf0" stroke="none"/>
+  </g>
+  <path d="M46 116Q16 156 82 159" stroke="#efa62a" stroke-dasharray="1 11" stroke-width="3"/>
+
+  <!-- Melchior -->
+  <g transform="translate(90 7)">
+    <use href="#camel" color="#e8a251"/>
+    <use href="#saddle" color="#b73718"/>
+    <g class="rider">
+      <use href="#robe" color="#db4720"/>
+      <path fill="#fff5da" d="M70 33Q59 41 65 56Q61 66 81 83Q103 81 110 64Q122 40 104 31Z"/>
+      <path fill="#ffbc86" d="M69 30H101V51Q87 59 69 51Z"/>
+      <use href="#eyes"/>
+      <path fill="#fffdf1" d="M84 52Q74 45 63 59Q74 65 84 57Q91 66 103 58Q93 46 84 52Z"/>
+      <path fill="url(#gold)" d="M67 34L60 11L76 21L84 5L94 21L111 11L104 34Z"/>
+      <path fill="#c52321" d="M84 19L90 26L84 32L78 26Z"/>
+      <rect x="44" y="67" width="26" height="19" rx="3" fill="url(#gold)"/>
+      <path d="M45 75H70M57 74V80"/>
+      <ellipse cx="61" cy="88" rx="7" ry="5" fill="#ffbc86"/>
+    </g>
+  </g>
+
+  <!-- Gaspar -->
+  <g transform="translate(265 7)">
+    <use href="#camel" color="#ce773a"/>
+    <use href="#saddle" color="#146558"/>
+    <g class="rider middle">
+      <use href="#robe" color="#19786c"/>
+      <path fill="#a03c18" d="M70 29Q54 50 75 69L87 77Q119 67 107 34Z"/>
+      <path fill="#f3a272" d="M69 30L101 33L98 50L83 56L69 49Z"/>
+      <use href="#eyes"/>
+      <path fill="#c4511c" d="M84 51Q76 46 66 55Q75 61 84 55Q92 63 103 55Q91 45 84 51Z"/>
+      <path fill="url(#gold)" d="M65 32L62 13L78 20L88 6L97 20L111 12L107 34Z"/>
+      <circle cx="86" cy="25" r="5" fill="#18806f"/>
+      <path fill="url(#gold)" d="M48 84Q36 68 53 65V59H60V65Q76 71 65 84Z"/>
+      <path d="M47 73H66M52 59H61" stroke="#ad481d"/>
+      <ellipse cx="61" cy="88" rx="7" ry="5" fill="#f3a272"/>
+    </g>
+  </g>
+
+  <!-- Balthazar -->
+  <g transform="translate(440 7)">
+    <use href="#camel" color="#f0af58"/>
+    <use href="#saddle" color="#57355a"/>
+    <g class="rider last">
+      <use href="#robe" color="#663a69"/>
+      <path fill="#814124" d="M68 32Q64 42 70 56Q87 75 103 54L109 32Z"/>
+      <use href="#eyes"/>
+      <path fill="#ffefdb" d="M76 53Q85 56 94 52Q86 65 76 53Z"/>
+      <circle cx="107" cy="50" r="5" fill="url(#gold)"/>
+      <path fill="#ffecd0" d="M63 37Q50 9 86 12Q122 8 112 39L95 34Z"/>
+      <path fill="url(#gold)" d="M63 36L59 20L76 26L85 12L93 27L113 18L112 39L96 34Z"/>
+      <path fill="#e76423" d="M86 25Q90-2 108 7Q109 20 86 25Z"/>
+      <circle cx="85" cy="29" r="7" fill="#de3e1a" stroke="#ffdd72"/>
+      <path fill="url(#gold)" d="M42 70L56 61L70 70L64 85H49Z"/>
+      <path d="M44 70H69M56 61V56"/>
+      <ellipse cx="61" cy="88" rx="7" ry="5" fill="#814124"/>
+    </g>
+  </g>
+  <g class="dust"><use href="#star" x="130" y="42"/><use href="#star" x="295" y="24"/><use href="#star" x="605" y="62"/><use href="#star" x="663" y="128"/></g>
+  <g class="dust late"><use href="#star" x="75" y="116"/><use href="#star" x="469" y="53"/><use href="#star" x="632" y="164"/><use href="#star" x="696" y="95"/></g>
+  <path d="M600 181Q673 165 695 115" stroke="#ee9c19" stroke-dasharray=".1 17" stroke-width="5"/>
+</svg>

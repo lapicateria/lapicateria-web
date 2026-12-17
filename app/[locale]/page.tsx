@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { HolidayParade } from "@/components/holiday-parade";
 import { RestaurantSchema } from "@/components/restaurant-schema";
 import { ChristmasNotice } from "@/components/service-hours";
 import { SectionHeading } from "@/components/section-heading";
@@ -13,6 +14,7 @@ import {
 } from "@/content/brand-story";
 import menuData from "@/content/menu.json";
 import { getBusinessHoursPresentation } from "@/lib/business-hours";
+import { getHolidayScene } from "@/lib/holiday-parade";
 import { buildMetadata } from "@/lib/metadata";
 import { getDictionary, getMenuPreview, isValidLocale } from "@/lib/i18n";
 
@@ -49,6 +51,7 @@ export default async function HomePage({ params }: PageProps) {
 
   const dictionary = getDictionary(locale);
   const hours = await getBusinessHoursPresentation(locale);
+  const scene = getHolidayScene(new Date());
   const featuredDishes = featuredDishesByLocale[locale];
   const experienceStory = experienceStoryByLocale[locale];
   const preview = getMenuPreview(menuData, locale);
@@ -128,6 +131,7 @@ export default async function HomePage({ params }: PageProps) {
   return (
     <>
       <RestaurantSchema locale={locale} />
+      {scene && <HolidayParade key={scene} scene={scene} />}
       <ChristmasNotice locale={locale} hours={hours} />
 
       <section className="launch-section px-5 pb-12 pt-6 sm:px-6 lg:px-10">

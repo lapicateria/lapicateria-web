@@ -1,0 +1,43 @@
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.parade {
+  position: absolute;
+  top: clamp(8rem, 38svh, 28rem);
+  left: 0;
+  width: min(clamp(24rem, 52vw, 46rem), 115vw, 82svh);
+  max-width: none;
+  height: auto;
+  transform: translateX(100vw);
+  filter: drop-shadow(0 1px 1px #fff3cc) drop-shadow(0 4px 4px #40221238);
+}
+
+.playing.kings {
+  animation: caravan 8s linear both;
+}
+
+.playing.santa {
+  animation: flight 8s linear both;
+}
+
+@keyframes caravan {
+  to { transform: translateX(-100%); }
+}
+
+@keyframes flight {
+  0% { transform: translate(100vw, 10%) rotate(4deg); }
+  33% { transform: translate(calc(67vw - 33%), -25%) rotate(0deg); }
+  65% { transform: translate(calc(35vw - 65%), 5%) rotate(-3deg); }
+  100% { transform: translate(-100%, -32%) rotate(6deg); }
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .stage { display: none; }
+  .stage .playing { animation: none; }
+}

@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 210" fill="none" stroke="#572d22" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .lead,.second {animation:leap 1.15s ease-in-out infinite alternate}
+      .second {animation-delay:-.68s}
+      .fore,.hind {transform-box:fill-box;transform-origin:50% 0;animation:stride .56s ease-in-out infinite alternate}
+      .hind {animation-delay:-.56s}
+      .wave {transform-origin:432px 90px;animation:wave .55s ease-in-out infinite alternate}
+      .spark {animation:glint .85s ease-in-out infinite alternate}
+      .late {animation-delay:-.6s}
+    }
+    @keyframes leap {to {transform:translateY(-9px)}}
+    @keyframes stride {from {transform:rotate(-13deg)} to {transform:rotate(15deg)}}
+    @keyframes wave {from {transform:rotate(-12deg)} to {transform:rotate(18deg)}}
+    @keyframes glint {to {opacity:.24;transform:translate(6px,-5px)}}
+  </style>
+  <defs>
+    <linearGradient id="gold" x2=".3" y2="1">
+      <stop stop-color="#fff5a8"/><stop offset=".48" stop-color="#ffbf35"/><stop offset="1" stop-color="#cc680d"/>
+    </linearGradient>
+    <linearGradient id="red" x2=".2" y2="1">
+      <stop stop-color="#ff6a26"/><stop offset=".45" stop-color="#da3121"/><stop offset="1" stop-color="#921c23"/>
+    </linearGradient>
+    <path id="star" d="M0-12Q1-2 9 0Q1 1 0 12Q-1 1-9 0Q-1-2 0-12Z" fill="#ffe38b" stroke="#da8514" stroke-width="1.2"/>
+    <g id="deer">
+      <!-- Far legs and raised tail -->
+      <path fill="#95502c" d="M75 91Q62 122 42 119L27 109L31 104L48 109L61 83M106 86L139 104L161 98L165 103L140 116L96 103"/>
+      <path fill="#fff1cb" d="M110 72Q119 51 139 55Q134 70 115 79Z"/>
+      <path d="M120 67L131 61" stroke="#d28236"/>
+      <!-- Curved neck and back -->
+      <path fill="#c87535" d="M35 53Q41 89 58 100Q77 109 98 102C130 110 137 67 106 64C77 61 74 83 51 48Z"/>
+      <path fill="#ffe4ab" stroke="none" d="M39 59Q57 63 58 85L68 93L60 93L64 101Q46 93 39 59M73 99Q90 96 103 88L102 100Q83 106 73 99"/>
+      <g fill="#ffdd90" stroke="none"><circle cx="99" cy="72" r="3"/><circle cx="108" cy="77" r="2.5"/><circle cx="89" cy="77" r="2"/></g>
+      <g class="fore">
+        <path fill="#d88a42" d="M75 91Q73 105 53 102L25 93L10 100L8 94L23 84L60 90"/>
+        <path fill="#432329" d="M15 90L19 98L8 102L6 95Z"/>
+      </g>
+      <g class="hind">
+        <path fill="#cd7530" d="M121 83Q121 94 133 102L153 125L149 131L121 110Q105 108 99 97"/>
+        <path fill="#432329" d="M145 119L154 125L150 133L141 125Z"/>
+      </g>
+      <!-- Antlers -->
+      <path stroke-width="5.5" d="M35 38Q21 27 24 11M24 24L13 16M39 32Q53 24 51 6M47 24Q65 23 71 10M59 21L59 14"/>
+      <path d="M40 43Q60 22 71 32Q63 49 46 49Z" fill="#da8342"/>
+      <path d="M50 42L62 36" stroke="#f8c582" stroke-width="4"/>
+      <path fill="#cf803c" d="M8 49Q19 50 22 39C28 25 51 26 53 43Q55 62 32 64Q6 65 8 49Z"/>
+      <path fill="#ffdfaa" stroke="none" d="M10 50Q26 47 35 58Q16 70 10 50"/>
+      <circle cx="32" cy="42" r="3.8" fill="#351e21" stroke="none"/><circle cx="31" cy="41" r="1.2" fill="white" stroke="none"/>
+      <path d="M13 57Q20 61 24 55" stroke-width="1.9"/>
+      <ellipse cx="9" cy="50" rx="6" ry="5" fill="#452127"/>
+      <path fill="#bd2520" d="M39 66L56 52L61 60L43 75Z"/>
+      <circle cx="48" cy="75" r="6" fill="url(#gold)"/><path d="M48 78V81"/>
+    </g>
+  </defs>
+
+  <g stroke="#c77719" stroke-width="3">
+    <path d="M58 85Q151 126 225 93Q327 139 405 101"/>
+    <path d="M58 91Q144 140 225 99Q320 157 410 108" stroke="#783420" stroke-width="2"/>
+  </g>
+  <g class="lead">
+    <use href="#deer" x="10" y="19"/>
+    <circle cx="19" cy="69" r="8" fill="#f4311d"/><circle cx="17" cy="66" r="2.5" fill="#fff4cc" stroke="none"/>
+  </g>
+  <g class="second"><use href="#deer" x="177" y="27"/></g>
+
+  <!-- Gifts tied with gold ribbon -->
+  <g transform="rotate(13 519 105)">
+    <path fill="#236257" d="M490 60H542V125H490Z"/>
+    <path fill="#30816e" d="M486 57H546V70H486Z"/>
+    <path fill="url(#gold)" d="M511 57H521V125H511ZM516 57C476 53 500 26 516 57C535 24 553 55 516 57Z"/>
+  </g>
+  <path fill="url(#red)" d="M511 123Q502 95 532 80L521 62Q535 56 541 68Q549 54 562 61L553 79Q593 100 565 135Z"/>
+  <path d="M532 79L553 79" stroke="#ffcf48" stroke-width="6"/>
+  <use href="#star" x="549" y="101"/>
+
+  <!-- Santa and his waving mitten -->
+  <g class="wave">
+    <path fill="url(#red)" d="M447 80L414 57L398 73Q414 99 438 104Z"/>
+    <path fill="#185247" d="M402 70C381 73 377 45 390 43Q398 41 402 55Q409 44 412 61L409 70Z"/>
+    <path fill="#fffae7" d="M390 71Q400 56 413 55L419 65L398 81Z"/>
+  </g>
+  <path fill="url(#red)" d="M404 132Q406 76 447 68Q490 59 503 131Z"/>
+  <path fill="#392129" d="M411 107Q450 118 495 103L500 117Q459 132 406 120Z"/>
+  <rect x="432" y="109" width="23" height="16" rx="3" stroke="#ffce4d" stroke-width="5"/>
+  <path fill="#fffae7" d="M427 43Q407 51 417 70Q406 83 421 90Q427 107 445 101Q459 107 467 92Q487 93 481 74Q498 54 473 42Z"/>
+  <ellipse cx="441" cy="57" rx="24" ry="20" fill="#ffb483"/>
+  <path d="M428 55Q431 51 434 55M446 55Q449 51 452 55" stroke-width="3.3"/>
+  <path fill="#fffdf3" d="M439 63Q420 56 412 72Q425 81 439 69Q448 81 465 71Q452 57 439 63Z"/>
+  <ellipse cx="438" cy="62" rx="7" ry="5" fill="#fa7954"/>
+  <path fill="#8d2421" d="M431 75Q441 72 448 76Q440 89 431 75Z"/>
+  <path fill="url(#red)" d="M419 40Q436-9 480 19L507 40Q480 31 472 48Z"/>
+  <path fill="#fffcf0" d="M415 39Q439 23 474 37Q484 43 474 54Q448 41 420 51Q409 49 415 39Z"/>
+  <circle cx="506" cy="42" r="10" fill="#fffcf0"/>
+  <path fill="#205948" d="M405 117Q388 113 393 101Q398 94 408 99Q413 88 418 102L418 115Z"/>
+  <path fill="#fff7df" d="M415 97L424 100L419 119L409 116Z"/>
+
+  <!-- Carved prow and runners -->
+  <path d="M408 149L397 179M520 150L535 179M352 159C326 132 311 183 362 182H550Q571 183 581 170" stroke-width="10"/>
+  <path d="M408 149L397 179M520 150L535 179M352 159C326 132 311 183 362 182H550Q571 183 581 170" stroke="url(#gold)" stroke-width="5"/>
+  <path fill="url(#red)" d="M366 107Q381 122 433 126L494 126Q550 125 587 93Q574 155 528 162H423Q380 163 366 107Z"/>
+  <path d="M363 113C332 105 361 76 375 105Q390 133 495 126Q554 126 586 92" stroke-width="10"/>
+  <path d="M363 113C332 105 361 76 375 105Q390 133 495 126Q554 126 586 92" stroke="#ffc341" stroke-width="5"/>
+  <path stroke="#ffb733" d="M406 141Q426 154 459 145M494 145Q531 151 556 132"/>
+  <use href="#star" x="477" y="144"/>
+  <g class="spark"><use href="#star" x="606" y="122"/><use href="#star" x="657" y="86"/><use href="#star" x="697" y="137"/></g>
+  <g class="spark late"><use href="#star" x="636" y="155"/><use href="#star" x="582" y="185"/><use href="#star" x="316" y="62"/><use href="#star" x="159" y="53"/></g>
+  <path stroke="#ef9a25" stroke-width="5" stroke-dasharray=".1 21" d="M589 151Q655 105 701 117"/>
+</svg>
