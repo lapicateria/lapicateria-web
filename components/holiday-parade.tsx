@@ -1,29 +1,32 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
-import { getHolidayScene, paradeSessionKey, type HolidayScene } from "@/lib/holiday-parade";
+import { useEffect, useReducer } from "react";
+import { getHolidayScene, paradePhase, type HolidayScene } from "@/lib/holiday-parade";
 import styles from "./holiday-parade.module.css";
 
 export function HolidayParade({ scene }: { scene: HolidayScene }) {
-  const [phase, setPhase] = useState<"waiting" | "loading" | "playing" | "done">("waiting");
-  const key = paradeSessionKey(scene);
+  const [phase, dispatch] = useReducer(paradePhase, "waiting");
+
+  useEffect(() => {
+    // History can restore the entire document without remounting the homepage.
+    function onPageShow(event: PageTransitionEvent) {
+      if (event.persisted) dispatch("restore");
+    }
+
+    window.addEventListener("pageshow", onPageShow);
+    return () => window.removeEventListener("pageshow", onPageShow);
+  }, []);
 
   useEffect(() => {
     if (phase === "done") return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     function check() {
       if (motion.matches || getHolidayScene(new Date()) !== scene) {
-        setPhase("done");
+        dispatch("finish");
         return;
       }
-      if (phase !== "waiting" || document.hidden) return;
-      try {
-        setPhase(sessionStorage.getItem(key) ? "done" : "loading");
-      } catch {
-        // Skip decoration when the browser blocks session storage.
-        setPhase("done");
-      }
+      if (!document.hidden) dispatch("visible");
     }
 
     const frame = requestAnimationFrame(check);
@@ -34,22 +37,9 @@ export function HolidayParade({ scene }: { scene: HolidayScene }) {
       document.removeEventListener("visibilitychange", check);
       motion.removeEventListener("change", check);
     };
-  }, [key, phase, scene]);
+  }, [phase, scene]);
 
   if (phase === "waiting" || phase === "done") return null;
-
-  function start() {
-    try {
-      if (sessionStorage.getItem(key) || getHolidayScene(new Date()) !== scene) {
-        setPhase("done");
-        return;
-      }
-      sessionStorage.setItem(key, "1");
-      setPhase("playing");
-    } catch {
-      setPhase("done");
-    }
-  }
 
   return (
     <div aria-hidden="true" className={styles.stage}>
@@ -62,9 +52,9 @@ export function HolidayParade({ scene }: { scene: HolidayScene }) {
         loading="eager"
         draggable={false}
         className={`${styles.parade} ${styles[scene]} ${phase === "playing" ? styles.playing : ""}`}
-        onLoad={start}
-        onError={() => setPhase("done")}
-        onAnimationEnd={() => setPhase("done")}
+        onLoad={() => dispatch(getHolidayScene(new Date()) === scene ? "loaded" : "finish")}
+        onError={() => dispatch("finish")}
+        onAnimationEnd={() => dispatch("finish")}
       />
     </div>
   );
