@@ -1,8 +1,9 @@
-import defaultConversionConfig from "@/content/conversion-settings.json";
+import defaultConversionConfig from "../content/conversion-settings.json" with { type: "json" };
+import { containsTime, getDiningSlots, getLocalParts, getSlots, isChristmas } from "./service-calendar.ts";
 import {
   readStoredConversionConfig,
   writeStoredConversionConfig,
-} from "@/lib/conversion-store";
+} from "./conversion-store.ts";
 
 export type DemandState = "quiet" | "busy" | "very_busy" | "packed";
 export type TerraceState = "available" | "limited" | "full" | "unavailable";
@@ -74,7 +75,8 @@ export type StateCopy = {
 
 export type ConversionConfig = {
   timezone: string;
-  hoursToday: string;
+  businessHoursVersion: number;
+  hoursToday?: string;
   businessHours: Record<DayKey, BusinessDayHours>;
   businessHoursExceptions: BusinessHoursException[];
   businessHoursSource: BusinessHoursSource;
@@ -96,6 +98,8 @@ export type ResolvedConversionState = {
   dayKey: DayKey;
   localTime: string;
   matchedRule: TimeRangeRule | null;
+  diningToday: BusinessHoursSlot[];
+  isDiningNow: boolean;
 };
 
 export type ResolvedBusinessHours = {
@@ -121,31 +125,36 @@ export type ResolvedBusinessHours = {
   }>;
 };
 
-export async function readConversionConfig(): Promise<ConversionConfig> {
+const base = defaultConversionConfig as ConversionConfig;
+
+export async function readConversionConfig(strict = false): Promise<ConversionConfig> {
   try {
-    const stored = await readStoredConversionConfig();
-    if (!stored) {
-      return withSafeDefaults(defaultConversionConfig as ConversionConfig);
-    }
-    return withSafeDefaults(stored);
-  } catch {
-    return withSafeDefaults(defaultConversionConfig as ConversionConfig);
+    return withSafeDefaults(await readStoredConversionConfig() ?? base);
+  } catch (error) {
+    // The owner must never overwrite KV with fallback settings during an outage.
+    if (strict) throw error;
+    return withSafeDefaults(base);
   }
 }
 
 export async function writeConversionConfig(config: ConversionConfig) {
-  await writeStoredConversionConfig(config);
+  await writeStoredConversionConfig(withSafeDefaults(config));
 }
 
 export async function getResolvedConversionState(
   now = new Date(),
+  settings?: ConversionConfig,
 ): Promise<{ config: ConversionConfig; resolved: ResolvedConversionState }> {
-  const config = await readConversionConfig();
+  const config = settings ?? await readConversionConfig();
   const normalizedOverride = normalizeOverride(config.override, now);
   const parts = getLocalParts(now, config.timezone);
   const resolvedHours = resolveBusinessHoursForDate(config, parts.dayKey, parts.dateKey);
   const hoursToday = formatDaySummary(resolvedHours.hours);
-  const automaticState = getAutomaticState(config, parts.dayKey, parts.minutes);
+  const diningToday = getDiningSlots(resolvedHours.hours);
+  const isDiningNow = containsTime(diningToday, parts.time);
+  const isOpenNow = containsTime(getSlots(resolvedHours.hours), parts.time);
+  const matchedRule = isDiningNow ? findMatchingRule(config.automaticRules[parts.dayKey], parts.minutes) : null;
+  const automaticState = matchedRule?.state ?? "quiet";
   const finalState = normalizedOverride.mode === "manual" ? normalizedOverride.state : automaticState;
   const stateCopy = config.stateCopy[finalState];
   const customMessage = normalizedOverride.mode === "manual" && normalizedOverride.customMessage.trim()
@@ -158,6 +167,11 @@ export async function getResolvedConversionState(
     customMessage,
   );
 
+  const serviceLabel = isOpenNow ? "Solo vitrina" : "Cerrado";
+  const diningHint = diningToday.length
+    ? `Restauración · ${diningToday.map(formatSlot).join(" · ")}`
+    : "Hoy no hay servicio de restauración";
+
   return {
     config: {
       ...config,
@@ -168,14 +182,16 @@ export async function getResolvedConversionState(
       source: normalizedOverride.mode,
       state: finalState,
       terrace: normalizedOverride.terrace,
-      label: stateCopy.label,
-      reservationHint: stateCopy.reservationHint,
-      currentSignals,
-      customMessage,
+      label: isDiningNow ? stateCopy.label : serviceLabel,
+      reservationHint: isDiningNow ? stateCopy.reservationHint : diningHint,
+      currentSignals: isDiningNow ? currentSignals : [serviceLabel, diningHint],
+      customMessage: isDiningNow ? customMessage : null,
+      isDiningNow,
+      diningToday,
       hoursToday,
       dayKey: parts.dayKey,
       localTime: parts.time,
-      matchedRule: findMatchingRule(config.automaticRules[parts.dayKey], parts.minutes),
+      matchedRule,
     },
   };
 }
@@ -200,22 +216,41 @@ export async function getResolvedBusinessHours(now = new Date()): Promise<{
       currentMessage: buildCurrentHoursMessage(todayHours),
       activeException: resolvedHours.exception,
       openingHoursSpecification: toOpeningHoursSpecification(config.businessHours),
-      specialOpeningHoursSpecification: toSpecialOpeningHoursSpecification(config.businessHoursExceptions ?? []),
+      specialOpeningHoursSpecification: toSpecialOpeningHoursSpecification(
+        config.businessHoursExceptions.filter((entry) => entry.date >= parts.dateKey),
+      ),
     },
   };
 }
 
-function withSafeDefaults(config: ConversionConfig): ConversionConfig {
-  const base = defaultConversionConfig as ConversionConfig;
+export function withSafeDefaults(config: ConversionConfig): ConversionConfig {
+  // Legacy KV contains a full copy of the previous schedule. Upgrade on read
+  // without writing anything until the owner explicitly saves the settings.
+  const legacy = (config.businessHoursVersion ?? 0) < base.businessHoursVersion;
+  const businessHours = { ...base.businessHours, ...config.businessHours };
+  const automaticRules = { ...base.automaticRules, ...config.automaticRules };
+  let exceptions = normalizeBusinessHoursExceptions(config.businessHoursExceptions ?? base.businessHoursExceptions);
+  if (legacy) {
+    for (const key of Object.keys(base.businessHours) as DayKey[]) {
+      businessHours[key] = { ...base.businessHours[key], specialMessage: businessHours[key].specialMessage };
+      automaticRules[key] = automaticRules[key].filter((rule) =>
+        !(rule.start === "20:00" && rule.end === "21:29") &&
+        !(rule.start === "21:30" && rule.end === "23:30")
+      );
+    }
+    exceptions = normalizeBusinessHoursExceptions([
+      ...exceptions.filter(({ date }) => !isChristmas(date)),
+      ...base.businessHoursExceptions.filter(({ date }) => isChristmas(date)),
+    ]);
+  }
 
   return {
     ...base,
     ...config,
-    businessHours: {
-      ...base.businessHours,
-      ...config.businessHours,
-    },
-    businessHoursExceptions: normalizeBusinessHoursExceptions(config.businessHoursExceptions ?? base.businessHoursExceptions ?? []),
+    timezone: base.timezone,
+    businessHoursVersion: base.businessHoursVersion,
+    businessHours,
+    businessHoursExceptions: exceptions,
     businessHoursSource: {
       ...base.businessHoursSource,
       ...config.businessHoursSource,
@@ -224,10 +259,7 @@ function withSafeDefaults(config: ConversionConfig): ConversionConfig {
         ...config.businessHoursSource?.externalSync,
       },
     },
-    automaticRules: {
-      ...base.automaticRules,
-      ...config.automaticRules,
-    },
+    automaticRules,
     override: {
       ...base.override,
       ...config.override,
@@ -258,16 +290,6 @@ function normalizeOverride(override: OverrideConfig, now: Date): OverrideConfig 
     ...override,
     mode: "automatic",
   };
-}
-
-function getAutomaticState(
-  config: ConversionConfig,
-  dayKey: DayKey,
-  minutes: number,
-): DemandState {
-  const rules = config.automaticRules[dayKey] ?? [];
-  const match = findMatchingRule(rules, minutes);
-  return match?.state ?? "quiet";
 }
 
 function findMatchingRule(rules: TimeRangeRule[], minutes: number) {
@@ -312,31 +334,6 @@ function mergeSignals(base: string[], terrace: string, customMessage: string | n
   return result.slice(0, 3);
 }
 
-function getLocalParts(date: Date, timeZone: string) {
-  const formatter = new Intl.DateTimeFormat("en-GB", {
-    timeZone,
-    weekday: "long",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  });
-
-  const parts = formatter.formatToParts(date);
-  const weekday = parts.find((part) => part.type === "weekday")?.value.toLowerCase() as DayKey;
-  const hour = Number(parts.find((part) => part.type === "hour")?.value ?? "0");
-  const minute = Number(parts.find((part) => part.type === "minute")?.value ?? "0");
-
-  return {
-    dayKey: weekday,
-    dateKey: `${parts.find((part) => part.type === "year")?.value ?? "0000"}-${parts.find((part) => part.type === "month")?.value ?? "01"}-${parts.find((part) => part.type === "day")?.value ?? "01"}`,
-    minutes: (hour * 60) + minute,
-    time: `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`,
-  };
-}
-
 function normalizeBusinessHoursExceptions(exceptions: BusinessHoursException[]) {
   return [...exceptions]
     .filter((entry) => /^\d{4}-\d{2}-\d{2}$/.test(String(entry?.date || "").trim()))
@@ -357,7 +354,7 @@ export function resolveBusinessHoursForDate(
   dateKey: string,
 ): { hours: BusinessDayHours; exception: BusinessHoursException | null } {
   const exception =
-    normalizeBusinessHoursExceptions(config.businessHoursExceptions ?? []).find((entry) => entry.date === dateKey) ?? null;
+    config.businessHoursExceptions.find((entry) => entry.date === dateKey) ?? null;
 
   if (exception) {
     return {
@@ -496,7 +493,7 @@ function toSpecialOpeningHoursSpecification(exceptions: BusinessHoursException[]
     };
 
     if (entry.closed || !entry.primary) {
-      specs.push(base);
+      specs.push({ ...base, opens: "00:00", closes: "00:00" });
       return;
     }
 

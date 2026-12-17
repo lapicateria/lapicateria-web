@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { RestaurantSchema } from "@/components/restaurant-schema";
+import { ChristmasNotice } from "@/components/service-hours";
 import { SectionHeading } from "@/components/section-heading";
 import { TrackedCtaButton } from "@/components/tracked-cta-button";
 import { TrackedPhoneLink } from "@/components/tracked-phone-link";
@@ -127,6 +128,7 @@ export default async function HomePage({ params }: PageProps) {
   return (
     <>
       <RestaurantSchema locale={locale} />
+      <ChristmasNotice locale={locale} hours={hours} />
 
       <section className="launch-section px-5 pb-12 pt-6 sm:px-6 lg:px-10">
         <div className="launch-card mx-auto max-w-6xl overflow-hidden">

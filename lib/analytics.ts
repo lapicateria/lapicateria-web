@@ -4,6 +4,7 @@ export const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 export const QAMARERO_BOOKING_URL = business.bookingUrl;
 
 export type TrackingLocation =
+  | "christmas_notice"
   | "hero"
   | "header"
   | "reservas_page"

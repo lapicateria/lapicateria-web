@@ -1,6 +1,6 @@
 {
   "timezone": "Europe/Madrid",
-  "hoursToday": "09:00–17:00",
+  "businessHoursVersion": 1,
   "businessHours": {
     "monday": {
       "isOpen": true,
@@ -38,10 +38,7 @@
         "open": "09:00",
         "close": "17:00"
       },
-      "secondary": {
-        "open": "20:00",
-        "close": "24:00"
-      },
+      "secondary": null,
       "specialMessage": ""
     },
     "saturday": {
@@ -50,10 +47,7 @@
         "open": "09:00",
         "close": "17:00"
       },
-      "secondary": {
-        "open": "20:00",
-        "close": "24:00"
-      },
+      "secondary": null,
       "specialMessage": ""
     },
     "sunday": {
@@ -85,6 +79,236 @@
       },
       "secondary": null,
       "specialMessage": "Puesto 32 abierto. Centro y terraza cerrados."
+    },
+    {
+      "date": "2026-12-17",
+      "label": "",
+      "closed": false,
+      "primary": {
+        "open": "09:00",
+        "close": "17:00"
+      },
+      "secondary": null,
+      "specialMessage": ""
+    },
+    {
+      "date": "2026-12-18",
+      "label": "",
+      "closed": false,
+      "primary": {
+        "open": "09:00",
+        "close": "17:00"
+      },
+      "secondary": null,
+      "specialMessage": ""
+    },
+    {
+      "date": "2026-12-19",
+      "label": "",
+      "closed": false,
+      "primary": {
+        "open": "09:00",
+        "close": "18:00"
+      },
+      "secondary": null,
+      "specialMessage": ""
+    },
+    {
+      "date": "2026-12-20",
+      "label": "",
+      "closed": false,
+      "primary": {
+        "open": "09:00",
+        "close": "17:00"
+      },
+      "secondary": null,
+      "specialMessage": ""
+    },
+    {
+      "date": "2026-12-21",
+      "label": "",
+      "closed": false,
+      "primary": {
+        "open": "09:00",
+        "close": "17:00"
+      },
+      "secondary": null,
+      "specialMessage": ""
+    },
+    {
+      "date": "2026-12-22",
+      "label": "",
+      "closed": false,
+      "primary": {
+        "open": "09:00",
+        "close": "17:00"
+      },
+      "secondary": null,
+      "specialMessage": ""
+    },
+    {
+      "date": "2026-12-23",
+      "label": "",
+      "closed": false,
+      "primary": {
+        "open": "09:00",
+        "close": "17:00"
+      },
+      "secondary": null,
+      "specialMessage": ""
+    },
+    {
+      "date": "2026-12-24",
+      "label": "",
+      "closed": false,
+      "primary": {
+        "open": "09:00",
+        "close": "20:00"
+      },
+      "secondary": null,
+      "specialMessage": ""
+    },
+    {
+      "date": "2026-12-25",
+      "label": "",
+      "closed": true,
+      "primary": null,
+      "secondary": null,
+      "specialMessage": ""
+    },
+    {
+      "date": "2026-12-26",
+      "label": "",
+      "closed": false,
+      "primary": {
+        "open": "09:00",
+        "close": "18:00"
+      },
+      "secondary": null,
+      "specialMessage": ""
+    },
+    {
+      "date": "2026-12-27",
+      "label": "",
+      "closed": false,
+      "primary": {
+        "open": "09:00",
+        "close": "17:00"
+      },
+      "secondary": null,
+      "specialMessage": ""
+    },
+    {
+      "date": "2026-12-28",
+      "label": "",
+      "closed": false,
+      "primary": {
+        "open": "09:00",
+        "close": "17:00"
+      },
+      "secondary": null,
+      "specialMessage": ""
+    },
+    {
+      "date": "2026-12-29",
+      "label": "",
+      "closed": false,
+      "primary": {
+        "open": "09:00",
+        "close": "17:00"
+      },
+      "secondary": null,
+      "specialMessage": ""
+    },
+    {
+      "date": "2026-12-30",
+      "label": "",
+      "closed": false,
+      "primary": {
+        "open": "09:00",
+        "close": "17:00"
+      },
+      "secondary": null,
+      "specialMessage": ""
+    },
+    {
+      "date": "2026-12-31",
+      "label": "",
+      "closed": false,
+      "primary": {
+        "open": "09:00",
+        "close": "20:00"
+      },
+      "secondary": null,
+      "specialMessage": ""
+    },
+    {
+      "date": "2027-01-01",
+      "label": "",
+      "closed": true,
+      "primary": null,
+      "secondary": null,
+      "specialMessage": ""
+    },
+    {
+      "date": "2027-01-02",
+      "label": "",
+      "closed": false,
+      "primary": {
+        "open": "09:00",
+        "close": "18:00"
+      },
+      "secondary": null,
+      "specialMessage": ""
+    },
+    {
+      "date": "2027-01-03",
+      "label": "",
+      "closed": false,
+      "primary": {
+        "open": "09:00",
+        "close": "17:00"
+      },
+      "secondary": null,
+      "specialMessage": ""
+    },
+    {
+      "date": "2027-01-04",
+      "label": "",
+      "closed": false,
+      "primary": {
+        "open": "09:00",
+        "close": "17:00"
+      },
+      "secondary": null,
+      "specialMessage": ""
+    },
+    {
+      "date": "2027-01-05",
+      "label": "",
+      "closed": false,
+      "primary": {
+        "open": "09:00",
+        "close": "17:00"
+      },
+      "secondary": null,
+      "specialMessage": ""
+    },
+    {
+      "date": "2027-01-06",
+      "label": "",
+      "closed": true,
+      "primary": null,
+      "secondary": null,
+      "specialMessage": ""
+    },
+    {
+      "date": "2027-01-07",
+      "label": "",
+      "closed": true,
+      "primary": null,
+      "secondary": null,
+      "specialMessage": ""
     }
   ],
   "businessHoursSource": {
@@ -110,16 +334,6 @@
         "start": "16:00",
         "end": "19:59",
         "state": "quiet"
-      },
-      {
-        "start": "20:00",
-        "end": "21:29",
-        "state": "busy"
-      },
-      {
-        "start": "21:30",
-        "end": "23:30",
-        "state": "very_busy"
       }
     ],
     "tuesday": [
@@ -137,16 +351,6 @@
         "start": "16:00",
         "end": "19:59",
         "state": "quiet"
-      },
-      {
-        "start": "20:00",
-        "end": "21:29",
-        "state": "busy"
-      },
-      {
-        "start": "21:30",
-        "end": "23:30",
-        "state": "very_busy"
       }
     ],
     "wednesday": [
@@ -164,16 +368,6 @@
         "start": "16:00",
         "end": "19:59",
         "state": "quiet"
-      },
-      {
-        "start": "20:00",
-        "end": "21:29",
-        "state": "busy"
-      },
-      {
-        "start": "21:30",
-        "end": "23:30",
-        "state": "very_busy"
       }
     ],
     "thursday": [
@@ -191,16 +385,6 @@
         "start": "16:00",
         "end": "19:59",
         "state": "quiet"
-      },
-      {
-        "start": "20:00",
-        "end": "21:29",
-        "state": "busy"
-      },
-      {
-        "start": "21:30",
-        "end": "23:30",
-        "state": "very_busy"
       }
     ],
     "friday": [
@@ -218,16 +402,6 @@
         "start": "16:00",
         "end": "19:59",
         "state": "quiet"
-      },
-      {
-        "start": "20:00",
-        "end": "21:29",
-        "state": "very_busy"
-      },
-      {
-        "start": "21:30",
-        "end": "23:30",
-        "state": "packed"
       }
     ],
     "saturday": [
@@ -245,16 +419,6 @@
         "start": "16:00",
         "end": "19:59",
         "state": "quiet"
-      },
-      {
-        "start": "20:00",
-        "end": "21:29",
-        "state": "very_busy"
-      },
-      {
-        "start": "21:30",
-        "end": "23:30",
-        "state": "packed"
       }
     ],
     "sunday": [

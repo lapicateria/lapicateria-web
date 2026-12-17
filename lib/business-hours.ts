@@ -1,12 +1,17 @@
+import { cache } from "react";
+import {
+  addDays, christmas, getDiningSlots, getLocalParts, getSlots, isChristmas, weekday,
+} from "./service-calendar.ts";
 import {
   getResolvedBusinessHours,
   readConversionConfig,
   type BusinessDayHours,
   type BusinessHoursException,
+  type ConversionConfig,
   type BusinessHoursSlot,
   type DayKey,
   resolveBusinessHoursForDate,
-} from "@/lib/conversion";
+} from "./conversion.ts";
 import type { Locale } from "@/lib/i18n";
 
 export type BusinessHoursSnapshot = {
@@ -60,77 +65,24 @@ const dayOrder: DayKey[] = [
   "sunday",
 ];
 
-function formatSlot(open: string, close: string) {
-  return `${open}–${close}`;
-}
-
 function parseTimeToMinutes(time: string) {
   const [hours, minutes] = time.split(":").map(Number);
   return (hours * 60) + minutes;
 }
 
-function formatDay(day: BusinessDayHours, locale: Locale) {
-  if (!day.isOpen || !day.primary) {
-    return locale === "es" ? "Cerrado" : locale === "en" ? "Closed" : "Fermé";
-  }
-
-  const slots = [formatSlot(day.primary.open, day.primary.close)];
-  if (day.secondary) {
-    slots.push(formatSlot(day.secondary.open, day.secondary.close));
-  }
-  return slots.join(" · ");
-}
-
-function getLocalParts(date: Date, timeZone: string) {
-  const formatter = new Intl.DateTimeFormat("en-GB", {
-    timeZone,
-    weekday: "long",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  });
-
-  const parts = formatter.formatToParts(date);
-  const weekday = parts.find((part) => part.type === "weekday")?.value.toLowerCase() as DayKey;
-  const hour = Number(parts.find((part) => part.type === "hour")?.value ?? "0");
-  const minute = Number(parts.find((part) => part.type === "minute")?.value ?? "0");
-
-  return {
-    dayKey: weekday,
-    dateKey: `${parts.find((part) => part.type === "year")?.value ?? "0000"}-${parts.find((part) => part.type === "month")?.value ?? "01"}-${parts.find((part) => part.type === "day")?.value ?? "01"}`,
-    minutes: (hour * 60) + minute,
-  };
-}
-
-function getSlots(day: BusinessDayHours | undefined) {
-  if (!day?.isOpen) {
-    return [];
-  }
-
-  return [day.primary, day.secondary].filter((slot): slot is BusinessHoursSlot => Boolean(slot));
-}
-
-function getDateKeyForOffset(now: Date, offset: number, timeZone: string) {
-  const shifted = new Date(now);
-  shifted.setDate(now.getDate() + offset);
-  return getLocalParts(shifted, timeZone);
-}
-
 function getNextOpening(
-  config: Awaited<ReturnType<typeof readConversionConfig>>,
+  config: ConversionConfig,
   now: Date,
   currentDayKey: DayKey,
   currentMinutes: number,
 ) {
   const currentDayIndex = dayOrder.indexOf(currentDayKey);
+  const { dateKey } = getLocalParts(now, config.timezone);
 
   for (let offset = 0; offset < 14; offset += 1) {
     const dayKey = dayOrder[(currentDayIndex + offset) % dayOrder.length];
-    const shiftedParts = getDateKeyForOffset(now, offset, config.timezone);
-    const resolved = resolveBusinessHoursForDate(config, dayKey, shiftedParts.dateKey);
+    const shiftedDate = addDays(dateKey, offset);
+    const resolved = resolveBusinessHoursForDate(config, dayKey, shiftedDate);
     const slots = getSlots(resolved.hours);
     if (slots.length === 0) {
       continue;
@@ -141,7 +93,7 @@ function getNextOpening(
       : slots[0];
 
     if (slot) {
-      return { dayKey, slot, offset, exception: resolved.exception, dateKey: shiftedParts.dateKey };
+      return { dayKey, slot, offset, exception: resolved.exception, dateKey: shiftedDate };
     }
   }
 
@@ -150,7 +102,7 @@ function getNextOpening(
 
 function getLiveStatus(
   locale: Locale,
-  config: Awaited<ReturnType<typeof readConversionConfig>>,
+  config: ConversionConfig,
   now: Date,
   currentDayKey: DayKey,
   currentDateKey: string,
@@ -309,8 +261,8 @@ function getLiveStatus(
   };
 }
 
-export async function getBusinessHoursSnapshot(now = new Date()): Promise<BusinessHoursSnapshot> {
-  const config = await readConversionConfig();
+export async function getBusinessHoursSnapshot(now = new Date(), settings?: ConversionConfig): Promise<BusinessHoursSnapshot> {
+  const config = settings ?? await readConversionConfig();
   const localParts = getLocalParts(now, config.timezone);
   const currentDayResolution = resolveBusinessHoursForDate(config, localParts.dayKey, localParts.dateKey);
   const currentDay = currentDayResolution.hours;
@@ -362,28 +314,84 @@ export async function getBusinessHoursSnapshot(now = new Date()): Promise<Busine
   };
 }
 
-export async function getBusinessHoursPresentation(locale: Locale) {
-  const config = await readConversionConfig();
-  const { resolved } = await getResolvedBusinessHours();
-  const localParts = getLocalParts(new Date(), config.timezone);
-  const liveStatus = getLiveStatus(locale, config, new Date(), localParts.dayKey, localParts.dateKey, localParts.minutes);
+function formatSlots(slots: BusinessHoursSlot[]) {
+  return slots.map(({ open, close }) => `${open}–${close}`).join(" · ");
+}
 
-  const labels = dayLabelsByLocale[locale];
-  const weekly = (Object.keys(labels) as DayKey[]).map((dayKey) => ({
-    dayKey,
-    label: labels[dayKey],
-    summary: formatDay(config.businessHours[dayKey], locale),
-    specialMessage: config.businessHours[dayKey]?.specialMessage?.trim() || "",
+export function getServiceRows(config: ConversionConfig, locale: Locale, holiday: boolean) {
+  const groups = new Map<string, { labels: string[]; counter: string; dining: string }>();
+  function add(label: string, day: BusinessDayHours) {
+    const counter = formatSlots(getSlots(day));
+    const dining = formatSlots(getDiningSlots(day));
+    const group = groups.get(counter) ?? { labels: [], counter, dining };
+    group.labels.push(label);
+    groups.set(counter, group);
+  }
+
+  if (holiday) {
+    const format = new Intl.DateTimeFormat(locale === "en" ? "en-GB" : locale, {
+      day: "numeric", month: "short", timeZone: "UTC",
+    });
+    for (let date = christmas.start; date <= christmas.end; date = addDays(date, 1)) {
+      const { hours } = resolveBusinessHoursForDate(config, weekday(date), date);
+      add(format.format(new Date(date)), hours);
+    }
+  } else {
+    for (const key of dayOrder) add(dayLabelsByLocale[locale][key], config.businessHours[key]);
+  }
+
+  const rows = [...groups.values()].sort((a, b) =>
+    Number(!a.counter) - Number(!b.counter) || b.labels.length - a.labels.length
+  );
+  return rows.map(({ labels, counter, dining }, index) => ({
+    label: holiday && index === 0
+      ? (rows.length === 1
+        ? { es: "Todos los días", en: "Every day", fr: "Tous les jours" }
+        : { es: "Resto de días", en: "All other days", fr: "Les autres jours" })[locale]
+      : labels.join(", "),
+    counter,
+    dining,
   }));
+}
+
+// Refresh on the next change, including midnight. Correct the elapsed time
+// when Madrid changes its UTC offset between now and the target.
+function nextChange(now: Date, timeZone: string, day: BusinessDayHours) {
+  const local = getLocalParts(now, timeZone);
+  const target = [...getSlots(day), ...getDiningSlots(day)]
+    .flatMap(({ open, close }) => [open, close])
+    .filter((time) => time > local.time)
+    .sort()[0] ?? "24:00";
+  const delta = parseTimeToMinutes(target) - local.minutes;
+  const estimate = (Math.floor(now.getTime() / 60000) + delta) * 60000;
+  const actual = getLocalParts(new Date(estimate), timeZone);
+  const actualMinutes = actual.minutes + (actual.dateKey === local.dateKey ? 0 : 1440);
+  return estimate + (parseTimeToMinutes(target) - actualMinutes) * 60000;
+}
+
+// Share a single timestamp and configuration across the whole server render.
+export const getBusinessHoursPresentation = cache(async (locale: Locale, now = new Date()) => {
+  const { config, resolved } = await getResolvedBusinessHours(now);
+  const { dayKey, dateKey, minutes, time } = getLocalParts(now, config.timezone);
+  const { hours } = resolveBusinessHoursForDate(config, dayKey, dateKey);
+  const liveStatus = getLiveStatus(locale, config, now, dayKey, dateKey, minutes);
+  const holiday = isChristmas(dateKey);
+  const dining = getDiningSlots(hours);
+  const counterOnly = getSlots(hours).some(({ open, close }) => open <= time && time < close)
+    && !dining.some(({ open, close }) => open <= time && time < close);
+  const counterLabel = { es: "Solo vitrina", en: "Deli counter only", fr: "Vitrine uniquement" }[locale];
 
   return {
-    weekly,
-    summary: resolved.summary,
-    todayStatus: liveStatus.status,
+    holiday,
+    rows: getServiceRows(config, locale, holiday),
+    refreshAt: nextChange(now, config.timezone, hours),
+    todayStatus: counterOnly ? `${liveStatus.status} · ${counterLabel}` : liveStatus.status,
     todayMessage: liveStatus.message,
     activeException: resolved.activeException,
     openingHoursSpecification: resolved.openingHoursSpecification,
     specialOpeningHoursSpecification: resolved.specialOpeningHoursSpecification,
     source: config.businessHoursSource,
   };
-}
+});
+
+export type HoursPresentation = Awaited<ReturnType<typeof getBusinessHoursPresentation>>;

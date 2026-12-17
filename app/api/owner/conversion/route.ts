@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import {
   getResolvedConversionState,
+  readConversionConfig,
   type ConversionConfig,
   writeConversionConfig,
 } from "@/lib/conversion";
@@ -8,16 +9,18 @@ import {
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const { config, resolved } = await getResolvedConversionState();
-  return NextResponse.json({ config, resolved });
+  try {
+    return NextResponse.json(await getResolvedConversionState(new Date(), await readConversionConfig(true)));
+  } catch {
+    return NextResponse.json({ error: "No se ha podido leer la configuración." }, { status: 503 });
+  }
 }
 
 export async function POST(request: Request) {
   try {
     const payload = (await request.json()) as ConversionConfig;
     await writeConversionConfig(payload);
-    const { config, resolved } = await getResolvedConversionState();
-    return NextResponse.json({ config, resolved });
+    return GET();
   } catch (error) {
     const message =
       error instanceof Error

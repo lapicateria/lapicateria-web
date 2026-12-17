@@ -127,7 +127,7 @@ export default async function ContactPage({ params }: PageProps) {
                   </div>
                 ))}
               </div>
-              <ServiceHours locale={locale} />
+              <ServiceHours locale={locale} hours={hours} />
               <p className="mt-4 text-sm leading-7 text-charcoal">{hours.todayStatus}</p>
             </div>
 

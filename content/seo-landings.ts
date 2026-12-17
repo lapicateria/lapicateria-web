@@ -278,7 +278,7 @@ export const seoLandings: Record<SeoLandingSlug, SeoLandingEntry> = {
           "La Picatería is a strong option for eating in central Granada: market setting, Cathedral nearby, charcoal grill dishes and sharing plates.",
         heroIntro:
           "If you are searching for where to eat in central Granada, this is a complete option with an easy location, recognisable cooking and direct booking.",
-        whyTitle: "Why it works for lunch or dinner in central Granada",
+        whyTitle: "Why it works for lunch in central Granada",
         whyPoints: [
           "Grill dishes, tapas and plates for a slower meal.",
           "Inside Mercado de San Agustin, a short walk from the Cathedral.",
@@ -292,7 +292,7 @@ export const seoLandings: Record<SeoLandingSlug, SeoLandingEntry> = {
           "This is not only about stopping quickly. Terrace seating, charcoal grill cooking and sharing dishes make the meal feel more complete.",
         featuredDishKeys: ["chuleton", "jamon_asado", "pinchos"],
         relatedSlugs: ["tapas-granada-centro", "restaurante-mercado-san-agustin"],
-        topCtaLabel: "Book for lunch or dinner",
+        topCtaLabel: "Book for lunch",
         midCtaTitle: "If you want to eat in central Granada, do not leave it too late",
         midCtaText:
           "Booking helps you arrive at the market with the table already sorted, especially on busy days.",
@@ -307,7 +307,7 @@ export const seoLandings: Record<SeoLandingSlug, SeoLandingEntry> = {
           "La Picatería est une option tres solide pour manger au centre de Grenade : marche, Cathedrale proche, braise au charbon et plats a partager.",
         heroIntro:
           "Si vous cherchez ou manger au centre de Grenade, vous trouvez ici une option complete avec emplacement pratique, cuisine reconnaissable et reservation directe.",
-        whyTitle: "Pourquoi cela fonctionne tres bien pour dejeuner ou diner au centre",
+        whyTitle: "Pourquoi déjeuner dans le centre de Grenade",
         whyPoints: [
           "Braise, tapas et plats pour manger plus calmement.",
           "Dans le Mercado de San Agustin, a quelques pas de la Cathedrale.",
@@ -364,7 +364,7 @@ export const seoLandings: Record<SeoLandingSlug, SeoLandingEntry> = {
         topCtaLabel: "Reservar en el mercado",
         midCtaTitle: "Si quieres venir al Mercado de San Agustín con la mesa hecha, reserva antes",
         midCtaText:
-          "Es la forma más cómoda de asegurar sitio cuando vienes al centro con plan de comida o cena.",
+          "Es la forma más cómoda de asegurar sitio cuando vienes a comer al centro.",
         finalCtaTitle: "¿Buscabas restaurante en el Mercado de San Agustín?",
         finalCtaText:
           "Consulta la carta de La Picatería o reserva directamente desde la web.",
@@ -393,7 +393,7 @@ export const seoLandings: Record<SeoLandingSlug, SeoLandingEntry> = {
         topCtaLabel: "Book inside the market",
         midCtaTitle: "If you want Mercado de San Agustin with the table already solved, book ahead",
         midCtaText:
-          "It is the easiest way to secure a spot when you are coming into the centre for lunch or dinner.",
+          "It is the easiest way to secure a spot when you are coming into the centre for lunch.",
         finalCtaTitle: "Looking for a restaurant in Mercado de San Agustin?",
         finalCtaText:
           "Check La Picatería's menu or book directly from the website.",

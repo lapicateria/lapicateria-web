@@ -109,6 +109,12 @@ export function OwnerConversionDashboard() {
       return;
     }
 
+    const dates = config.businessHoursExceptions.map(({ date }) => date);
+    if (dates.includes("") || new Set(dates).size !== dates.length) {
+      setFeedback("Cada excepción debe tener una fecha distinta.");
+      return;
+    }
+
     setSaving(true);
     setFeedback(null);
 
@@ -140,7 +146,7 @@ export function OwnerConversionDashboard() {
   }
 
   if (!config) {
-    return <p className="text-sm text-charcoal">Cargando panel de conversión...</p>;
+    return <p className="text-sm text-charcoal">{feedback ?? "Cargando panel de conversión..."}</p>;
   }
 
   function updateBusinessHours(dayKey: DayKey, next: BusinessDayHours) {
@@ -405,7 +411,7 @@ export function OwnerConversionDashboard() {
             Horarios del negocio
           </p>
           <p className="text-sm leading-7 text-charcoal">
-            Fuente principal: owner panel. Estos horarios se publican en web, footer y schema. La sync con Google queda preparada para una fase futura.
+            Horario semanal de vitrina en Europe/Madrid. La restauración comienza a las 12:00 o a la apertura si es posterior. Los cambios se publican en la web y en los datos estructurados. Actualiza también los turnos de Qamarero por separado.
           </p>
         </div>
 

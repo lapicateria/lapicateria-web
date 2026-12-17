@@ -5,11 +5,12 @@ import { getResolvedConversionState } from "@/lib/conversion";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const { config, resolved } = await getResolvedConversionState();
-  const businessStatus = await getBusinessHoursSnapshot();
+  const now = new Date();
+  const { config, resolved } = await getResolvedConversionState(now);
+  const businessStatus = await getBusinessHoursSnapshot(now, config);
   return NextResponse.json({
     planOptions: config.planOptions,
     resolved,
     businessStatus,
-  });
+  }, { headers: { "Cache-Control": "no-store" } });
 }

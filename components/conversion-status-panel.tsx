@@ -24,7 +24,7 @@ export function ConversionStatusPanel({
   locale,
   phoneHref,
 }: ConversionStatusPanelProps) {
-  const [data, setData] = useState<StatusResponse | null>(createFallbackStatus());
+  const [data, setData] = useState<StatusResponse | null>(null);
   const [selectedPlan, setSelectedPlan] = useState<PlanKey>("a_la_carte");
 
   useEffect(() => {
@@ -70,7 +70,7 @@ export function ConversionStatusPanel({
     : "bg-[rgba(54,31,17,0.12)] text-[rgb(66,38,19)]";
   const primaryLocation = selectedOption.primaryAction === "reserve" ? "plan_simulator" : "hero";
   const secondaryLocation = selectedOption.secondaryAction === "reserve" ? "plan_simulator" : "hero";
-  const urgencyMessage = data.businessStatus.isOpenNow
+  const urgencyMessage = data.resolved.isDiningNow
     ? (
     locale === "es"
       ? data.resolved.state === "very_busy"
@@ -229,58 +229,6 @@ export function ConversionStatusPanel({
   );
 }
 
-function createFallbackStatus(): StatusResponse {
-  return {
-    businessStatus: {
-      isOpenNow: true,
-      nextOpenDayKey: "monday",
-      nextOpenTime: "17:00",
-      nextOpenOffset: 0,
-      specialMessage: "",
-      activeException: null,
-      todayStatus: "open_now",
-      todayMessage: "until:17:00",
-    },
-    planOptions: {
-      solo_tapas: {
-        label: "Solo tapas",
-        message: "Perfecto para pasar, tapear y sentarte con más flexibilidad.",
-        primaryAction: "menu",
-        secondaryAction: "call",
-      },
-      a_la_carte: {
-        label: "Comer a la carta",
-        message: "Si vienes a comer con calma o en hora punta, mejor reservar mesa.",
-        primaryAction: "reserve",
-        secondaryAction: "menu",
-      },
-      group_sharing: {
-        label: "Compartir en grupo",
-        message: "Si venís a compartir, disfrutar de la brasa o alargar la mesa, mejor venir con reserva.",
-        primaryAction: "reserve",
-        secondaryAction: "call",
-      },
-    },
-    resolved: {
-      source: "automatic",
-      state: "quiet",
-      terrace: "available",
-      label: "Tranquilo",
-      reservationHint: "Buen momento para venir",
-      currentSignals: [
-        "Terraza disponible",
-        "Buen momento para venir",
-        "Servicio más tranquilo",
-      ],
-      customMessage: null,
-      hoursToday: "09:00–17:00",
-      dayKey: "monday",
-      localTime: "12:00",
-      matchedRule: null,
-    },
-  };
-}
-
 function getEffectiveServiceState(
   locale: Locale,
   resolved: ResolvedConversionState,
@@ -317,10 +265,10 @@ function getEffectiveServiceState(
 
   const reserveMessage =
     locale === "es"
-      ? "Puedes reservar ya tu mesa"
+      ? "Puedes reservar para otro día"
       : locale === "en"
-        ? "You can already book your table"
-        : "Vous pouvez deja reserver votre table";
+        ? "Book for another day"
+        : "Réservez pour un autre jour";
 
   const specialMessage = businessStatus.specialMessage.trim();
 
@@ -382,7 +330,7 @@ function getPanelCopy(locale: Locale) {
         "Average meal around 20 EUR",
         "Mercado de San Agustin, central Granada",
       ],
-      todayOpen: "Open today",
+      todayOpen: "Today’s hours",
       reserveLabel: "Book a table",
       callLabel: "Call",
       menuLabel: "View menu",
@@ -404,7 +352,7 @@ function getPanelCopy(locale: Locale) {
         "Repas moyen autour de 20 €",
         "Mercado de San Agustin, centre de Grenade",
       ],
-      todayOpen: "Ouvert aujourd'hui",
+      todayOpen: "Horaires du jour",
       reserveLabel: "Reserver une table",
       callLabel: "Appeler",
       menuLabel: "Voir la carte",
@@ -425,7 +373,7 @@ function getPanelCopy(locale: Locale) {
       "Comida media alrededor de 20 €",
       "Ubicación: Mercado de San Agustín, centro de Granada",
     ],
-    todayOpen: "Abierto hoy",
+    todayOpen: "Horario de hoy",
       reserveLabel: "Reservar mesa",
     callLabel: "Llamar ahora",
       menuLabel: "Ver carta",
